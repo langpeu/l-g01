@@ -59,21 +59,11 @@
 
 ## 🎯 큐브 집기
 
-<div align="center">
-<img src="media/pick.gif" alt="OMX-F 팔에 단 L-G01이 40 mm 큐브를 집어 옮기는 시뮬레이션" width="720">
-</div>
-
-OMX-F 팔에 L-G01을 달고 40 mm, 25 g 큐브를 집어 옮기는 물리 시뮬레이션(MuJoCo)입니다. 그리퍼 토크는 0.12 N·m로 제한했습니다. 실제 로봇에서도 똑같이 된다는 뜻은 아닙니다.
-
-[▶️ 큰 영상 (MP4)](media/pick.mp4)
+https://github.com/user-attachments/assets/c54109a8-4252-42c7-8179-a46189988942
 
 ## 🔧 조립 영상
 
-<div align="center">
-<img src="media/assembly.gif" alt="부품이 차례로 조립되는 영상" width="640">
-</div>
-
-[▶️ 원래 속도로 보기 (MP4, 2분 5초, 한글 자막)](media/assembly.mp4) · 영상에서는 부품을 구분하기 쉽게 색을 나눠 칠했습니다. 실제로는 모두 한 가지 색으로 출력합니다.
+https://github.com/user-attachments/assets/c8f606fd-e287-4199-a0c5-748f6ef093f9
 
 <details>
 <summary><b>단계별 사진 10장 펼치기</b></summary>
@@ -124,11 +114,9 @@ OMX-F 팔에 L-G01을 달고 40 mm, 25 g 큐브를 집어 옮기는 물리 시�
 
 ### 분해해 보기
 
-<div align="center">
-<img src="media/explode.gif" alt="부품이 나뉘었다가 다시 합쳐지는 모습" width="640">
-</div>
+https://github.com/user-attachments/assets/933ce960-8b4d-4d4f-aa67-b3f1ca204d45
 
-[▶️ 큰 영상 (MP4)](media/explode.mp4)
+
 
 ## 📐 사양
 
