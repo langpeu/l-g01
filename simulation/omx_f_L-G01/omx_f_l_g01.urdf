@@ -1,0 +1,369 @@
+<?xml version="1.0"?>
+<!-- OMX-F follower arm (ROBOTIS open_manipulator, Apache-2.0) with the LANGPEU gripper L-G01.
+     link0..link4 and joint1..joint5 are copied from omx_f.urdf. link5 and everything after it is new.
+     gripper_joint_1 is the only driven gripper joint: 0 rad = closed, 1.117 rad (64 deg) = open. -->
+<robot name="omx_f_l_g01">
+  <material name="print"><color rgba="0.12 0.12 0.13 1"/></material>
+  <material name="mark"><color rgba="0.12 0.12 0.13 1"/></material>
+  <material name="servo"><color rgba="0.30 0.32 0.35 1"/></material>
+  <material name="metal"><color rgba="0.65 0.67 0.70 1"/></material>
+  <material name="foam"><color rgba="0.94 0.63 0.29 1"/></material>
+  <material name="camera"><color rgba="0.20 0.35 0.25 1"/></material>
+  <link name="world"/>
+  <joint name="world_fixed" type="fixed">
+    <parent link="world"/>
+    <child link="link0"/>
+    <origin rpy="0 0 0" xyz="0.0 0.0 0.0"/>
+  </joint>
+  <link name="link0">
+    <visual>
+      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/omx_f/follower_01_base.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="grey">
+        <color rgba="0.2 0.2 0.2 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/omx_f/follower_01_base.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="grey">
+        <color rgba="0.2 0.2 0.2 1"/>
+      </material>
+    </collision>
+    <inertial>
+      <origin xyz="-1.441250800e-02 -3.149887900e-03 1.927659900e-02"/>
+      <mass value="2.238905100e-01"/>
+      <inertia ixx="3.568046100e-04" ixy="-3.297178900e-06" ixz="1.907676700e-05" iyy="2.194193200e-04" iyz="1.407164200e-06" izz="4.557589900e-04"/>
+    </inertial>
+  </link>
+  <joint name="joint1" type="revolute">
+    <parent link="link0"/>
+    <child link="link1"/>
+    <origin rpy="0 0 0" xyz="-0.01125 0 0.034"/>
+    <axis xyz="0 0 1"/>
+    <limit effort="1000" lower="-6.283185307179586" upper="6.283185307179586" velocity="4.8"/>
+    <dynamics damping="0.05"/>
+  </joint>
+  <link name="link1">
+    <visual>
+      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/omx_f/follower_02_base_tilt_Revised.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="grey">
+        <color rgba="0.2 0.2 0.2 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/omx_f/follower_02_base_tilt_Revised.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="grey">
+        <color rgba="0.2 0.2 0.2 1"/>
+      </material>
+    </collision>
+    <inertial>
+      <origin xyz="-6.223620500e-06 6.049232000e-04 4.741880300e-02"/>
+      <mass value="6.598704100e-02"/>
+      <inertia ixx="2.173166700e-05" ixy="-7.670221200e-09" ixz="6.604697700e-09" iyy="2.135151300e-05" iyz="-3.790671700e-07" izz="1.165795500e-05"/>
+    </inertial>
+  </link>
+  <joint name="joint2" type="revolute">
+    <parent link="link1"/>
+    <child link="link2"/>
+    <origin rpy="0 0 0" xyz="0 0 0.0635"/>
+    <axis xyz="0 1 0"/>
+    <limit effort="1000" lower="-6.283185307179586" upper="6.283185307179586" velocity="4.8"/>
+    <dynamics damping="0.1"/>
+  </joint>
+  <link name="link2">
+    <visual>
+      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/omx_f/follower_03_middle_verticle.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="grey">
+        <color rgba="0.2 0.2 0.2 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/omx_f/follower_03_middle_verticle.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="grey">
+        <color rgba="0.2 0.2 0.2 1"/>
+      </material>
+    </collision>
+    <inertial>
+      <origin xyz="1.808991600e-02 2.977875800e-04 9.900545200e-02"/>
+      <mass value="8.722147100e-02"/>
+      <inertia ixx="1.030791500e-04" ixy="-9.237869700e-07" ixz="-2.259657800e-05" iyy="1.208632700e-04" iyz="-1.937414500e-06" izz="4.199367700e-05"/>
+    </inertial>
+  </link>
+  <joint name="joint3" type="revolute">
+    <parent link="link2"/>
+    <child link="link3"/>
+    <origin rpy="0 0 0" xyz="0.0415 0 0.11315"/>
+    <axis xyz="0 1 0"/>
+    <limit effort="1000" lower="-6.283185307179586" upper="6.283185307179586" velocity="4.8"/>
+    <dynamics damping="0.1"/>
+  </joint>
+  <link name="link3">
+    <visual>
+      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/omx_f/follower_04_middle_horizontal.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="grey">
+        <color rgba="0.2 0.2 0.2 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/omx_f/follower_04_middle_horizontal.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="grey">
+        <color rgba="0.2 0.2 0.2 1"/>
+      </material>
+    </collision>
+    <inertial>
+      <origin xyz="8.739860200e-02 4.131006500e-04 -3.582921000e-03"/>
+      <mass value="8.375912900e-02"/>
+      <inertia ixx="1.520310100e-05" ixy="-5.856958300e-07" ixz="-8.201398200e-06" iyy="2.260615800e-04" iyz="4.169928000e-07" izz="2.306688700e-04"/>
+    </inertial>
+  </link>
+  <joint name="joint4" type="revolute">
+    <parent link="link3"/>
+    <child link="link4"/>
+    <origin rpy="0 0 0" xyz="0.162 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit effort="1000" lower="-6.283185307179586" upper="6.283185307179586" velocity="4.8"/>
+    <dynamics damping="0.1"/>
+  </joint>
+  <link name="link4">
+    <visual>
+      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/omx_f/follower_05_tip.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="grey">
+        <color rgba="0.2 0.2 0.2 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/omx_f/follower_05_tip.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="grey">
+        <color rgba="0.2 0.2 0.2 1"/>
+      </material>
+    </collision>
+    <inertial>
+      <origin xyz="2.323498000e-02 6.773537800e-05 5.976131200e-03"/>
+      <mass value="2.997506300e-02"/>
+      <inertia ixx="5.099513000e-06" ixy="2.633166800e-08" ixz="-7.760319700e-07" iyy="7.099047100e-06" iyz="1.637967900e-09" izz="6.311949500e-06"/>
+    </inertial>
+  </link>
+  <joint name="joint5" type="revolute">
+    <parent link="link4"/>
+    <child link="link5"/>
+    <origin rpy="0 0 0" xyz="0.0287 0 0"/>
+    <axis xyz="1 0 0"/>
+    <limit effort="1000" lower="-6.283185307179586" upper="6.283185307179586" velocity="4.8"/>
+    <dynamics damping="0.1"/>
+  </joint>
+  <link name="link5">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/l_g01/link5_print.stl" scale="0.001 0.001 0.001"/></geometry><material name="print"/></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/l_g01/link5_mark.stl" scale="0.001 0.001 0.001"/></geometry><material name="mark"/></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/l_g01/link5_servo.stl" scale="0.001 0.001 0.001"/></geometry><material name="servo"/></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/l_g01/link5_camera.stl" scale="0.001 0.001 0.001"/></geometry><material name="camera"/></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/l_g01/link5_metal.stl" scale="0.001 0.001 0.001"/></geometry><material name="metal"/></visual>
+    <collision name="link5_00"><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/l_g01/collision/link5_00.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+    <collision name="link5_01"><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/l_g01/collision/link5_01.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+    <collision name="link5_02"><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/l_g01/collision/link5_02.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+    <collision name="link5_03"><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/l_g01/collision/link5_03.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+    <collision name="link5_04"><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/l_g01/collision/link5_04.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+    <collision name="link5_05"><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/l_g01/collision/link5_05.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+    <collision name="link5_06"><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/l_g01/collision/link5_06.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+    <collision name="link5_07"><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/l_g01/collision/link5_07.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+    <collision name="link5_08"><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/l_g01/collision/link5_08.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+    <collision name="link5_09"><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/l_g01/collision/link5_09.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+    <collision name="link5_10"><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/l_g01/collision/link5_10.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+    <collision name="link5_11"><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/l_g01/collision/link5_11.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+    <collision name="link5_12"><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/l_g01/collision/link5_12.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+    <collision name="link5_13"><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/l_g01/collision/link5_13.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+    <collision name="link5_14"><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/l_g01/collision/link5_14.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+    <collision name="link5_15"><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/l_g01/collision/link5_15.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+    <collision name="link5_16"><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/l_g01/collision/link5_16.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+    <collision name="link5_17"><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/l_g01/collision/link5_17.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+    <collision name="link5_18"><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/l_g01/collision/link5_18.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+    <collision name="link5_19"><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/l_g01/collision/link5_19.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+    <collision name="link5_20"><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/l_g01/collision/link5_20.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+    <collision name="link5_21"><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/l_g01/collision/link5_21.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+    <collision name="link5_22"><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/l_g01/collision/link5_22.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+    <collision name="link5_23"><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/l_g01/collision/link5_23.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+    <collision name="link5_24"><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/l_g01/collision/link5_24.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+    <collision name="link5_25"><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/l_g01/collision/link5_25.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+    <collision name="link5_26"><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/l_g01/collision/link5_26.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+    <collision name="link5_27"><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/l_g01/collision/link5_27.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+    <collision name="link5_28"><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/l_g01/collision/link5_28.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+    <collision name="link5_29"><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/l_g01/collision/link5_29.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+    <collision name="link5_30"><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/l_g01/collision/link5_30.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+    <collision name="link5_31"><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/l_g01/collision/link5_31.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+    <collision name="link5_32"><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/l_g01/collision/link5_32.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+    <collision name="link5_33"><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/l_g01/collision/link5_33.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+    <collision name="link5_34"><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/l_g01/collision/link5_34.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+    <collision name="link5_35"><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/l_g01/collision/link5_35.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+    <collision name="link5_36"><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/l_g01/collision/link5_36.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+    <collision name="link5_37"><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/l_g01/collision/link5_37.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+    <collision name="link5_38"><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/l_g01/collision/link5_38.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+    <collision name="link5_39"><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/l_g01/collision/link5_39.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+    <collision name="link5_40"><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/l_g01/collision/link5_40.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+    <inertial><origin xyz="0.02388203 0.001248994 0.006488317" rpy="0 0 0"/><mass value="0.06364554"/><inertia ixx="5.331667e-05" ixy="-8.102336e-07" ixz="1.126502e-05" iyy="4.453737e-05" iyz="2.685166e-06" izz="2.304020e-05"/></inertial>
+  </link>
+  <link name="link6">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/l_g01/link6_servo.stl" scale="0.001 0.001 0.001"/></geometry><material name="servo"/></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/l_g01/link6_print.stl" scale="0.001 0.001 0.001"/></geometry><material name="print"/></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/l_g01/link6_metal.stl" scale="0.001 0.001 0.001"/></geometry><material name="metal"/></visual>
+    <collision name="link6_00"><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/l_g01/collision/link6_00.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+    <collision name="link6_01"><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/l_g01/collision/link6_01.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+    <collision name="link6_02"><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/l_g01/collision/link6_02.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+    <collision name="link6_03"><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/l_g01/collision/link6_03.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+    <collision name="link6_04"><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/l_g01/collision/link6_04.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+    <collision name="link6_05"><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/l_g01/collision/link6_05.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+    <collision name="link6_06"><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/l_g01/collision/link6_06.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+    <collision name="link6_07"><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/l_g01/collision/link6_07.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+    <inertial><origin xyz="0.006172925 -0.001845081 -0.000791926" rpy="0 0 0"/><mass value="0.005440569"/><inertia ixx="1.912560e-07" ixy="4.498095e-08" ixz="-8.224742e-08" iyy="7.928446e-07" iyz="1.977825e-08" izz="8.831160e-07"/></inertial>
+  </link>
+  <link name="link7">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/l_g01/link7_print.stl" scale="0.001 0.001 0.001"/></geometry><material name="print"/></visual>
+    <collision name="link7_00"><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/l_g01/collision/link7_00.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+    <collision name="link7_01"><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/l_g01/collision/link7_01.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+    <collision name="link7_02"><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/l_g01/collision/link7_02.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+    <collision name="link7_03"><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/l_g01/collision/link7_03.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+    <collision name="link7_04"><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/l_g01/collision/link7_04.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+    <collision name="link7_05"><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/l_g01/collision/link7_05.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+    <collision name="link7_06"><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/l_g01/collision/link7_06.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+    <collision name="link7_07"><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/l_g01/collision/link7_07.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+    <inertial><origin xyz="0.009694799 0.003082451 0.0005544517" rpy="0 0 0"/><mass value="0.0035"/><inertia ixx="1.204455e-07" ixy="-3.872863e-09" ixz="-3.812987e-08" iyy="6.389360e-07" iyz="-6.124996e-09" izz="7.177671e-07"/></inertial>
+  </link>
+  <link name="outer_link_right">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/l_g01/outer_link_right_print.stl" scale="0.001 0.001 0.001"/></geometry><material name="print"/></visual>
+    <collision name="outer_link_right_00"><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/l_g01/collision/outer_link_right_00.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+    <inertial><origin xyz="0.01467221 -0.003118675 0.0069" rpy="0 0 0"/><mass value="0.0008204393"/><inertia ixx="1.178113e-08" ixy="2.177051e-08" ixz="-2.097659e-25" iyy="1.095759e-07" iyz="4.668582e-26" izz="1.195849e-07"/></inertial>
+  </link>
+  <link name="outer_link_left">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/l_g01/outer_link_left_print.stl" scale="0.001 0.001 0.001"/></geometry><material name="print"/></visual>
+    <collision name="outer_link_left_00"><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/l_g01/collision/outer_link_left_00.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+    <inertial><origin xyz="0.01467221 0.003118675 0.0069" rpy="0 0 0"/><mass value="0.0008204393"/><inertia ixx="1.178113e-08" ixy="-2.177051e-08" ixz="-5.491621e-25" iyy="1.095759e-07" iyz="-5.545230e-26" izz="1.195849e-07"/></inertial>
+  </link>
+  <link name="finger_right">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/l_g01/finger_right_print.stl" scale="0.001 0.001 0.001"/></geometry><material name="print"/></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/l_g01/finger_right_foam.stl" scale="0.001 0.001 0.001"/></geometry><material name="foam"/></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/l_g01/finger_right_metal.stl" scale="0.001 0.001 0.001"/></geometry><material name="metal"/></visual>
+    <collision name="finger_right_pad"><origin xyz="0.01558604 -0.006620267 -1.357893e-19" rpy="1.570796 1.287326e-16 1.556834"/><geometry><box size="0.002 0.014 0.0188"/></geometry></collision>
+    <collision name="finger_right_00"><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/l_g01/collision/finger_right_00.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+    <collision name="finger_right_01"><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/l_g01/collision/finger_right_01.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+    <collision name="finger_right_02"><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/l_g01/collision/finger_right_02.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+    <collision name="finger_right_03"><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/l_g01/collision/finger_right_03.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+    <collision name="finger_right_04"><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/l_g01/collision/finger_right_04.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+    <collision name="finger_right_05"><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/l_g01/collision/finger_right_05.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+    <collision name="finger_right_06"><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/l_g01/collision/finger_right_06.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+    <collision name="finger_right_07"><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/l_g01/collision/finger_right_07.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+    <collision name="finger_right_08"><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/l_g01/collision/finger_right_08.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+    <collision name="finger_right_09"><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/l_g01/collision/finger_right_09.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+    <collision name="finger_right_10"><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/l_g01/collision/finger_right_10.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+    <inertial><origin xyz="0.0006879238 0.005169484 0.0001235629" rpy="0 0 0"/><mass value="0.009552837"/><inertia ixx="9.386463e-07" ixy="3.412018e-07" ixz="4.821412e-08" iyy="9.250439e-07" iyz="-2.726576e-08" izz="1.004938e-06"/></inertial>
+  </link>
+  <link name="finger_left">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/l_g01/finger_left_print.stl" scale="0.001 0.001 0.001"/></geometry><material name="print"/></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/l_g01/finger_left_foam.stl" scale="0.001 0.001 0.001"/></geometry><material name="foam"/></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/l_g01/finger_left_metal.stl" scale="0.001 0.001 0.001"/></geometry><material name="metal"/></visual>
+    <collision name="finger_left_pad"><origin xyz="0.01558604 0.006620267 -3.240069e-20" rpy="-1.570796 -1.224647e-16 1.584759"/><geometry><box size="0.002 0.014 0.0188"/></geometry></collision>
+    <collision name="finger_left_00"><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/l_g01/collision/finger_left_00.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+    <collision name="finger_left_01"><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/l_g01/collision/finger_left_01.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+    <collision name="finger_left_02"><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/l_g01/collision/finger_left_02.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+    <collision name="finger_left_03"><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/l_g01/collision/finger_left_03.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+    <collision name="finger_left_04"><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/l_g01/collision/finger_left_04.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+    <collision name="finger_left_05"><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/l_g01/collision/finger_left_05.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+    <collision name="finger_left_06"><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/l_g01/collision/finger_left_06.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+    <collision name="finger_left_07"><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/l_g01/collision/finger_left_07.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+    <collision name="finger_left_08"><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/l_g01/collision/finger_left_08.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+    <collision name="finger_left_09"><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/l_g01/collision/finger_left_09.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+    <collision name="finger_left_10"><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/l_g01/collision/finger_left_10.stl" scale="0.001 0.001 0.001"/></geometry></collision>
+    <inertial><origin xyz="0.0006879238 -0.005169483 0.0001235629" rpy="0 0 0"/><mass value="0.009552837"/><inertia ixx="9.386463e-07" ixy="-3.411999e-07" ixz="4.821412e-08" iyy="9.250439e-07" iyz="2.726344e-08" izz="1.004938e-06"/></inertial>
+  </link>
+  <joint name="gripper_joint_1" type="revolute">
+    <parent link="link5"/>
+    <child link="link6"/>
+    <origin xyz="0.033 0.014 0" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="0.000000" upper="1.117011" effort="0.52" velocity="4.8"/>
+    <dynamics damping="0.01" friction="0.0"/>
+  </joint>
+  <joint name="gripper_joint_2" type="revolute">
+    <parent link="link5"/>
+    <child link="link7"/>
+    <origin xyz="0.033 -0.014 0" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-1.117011" upper="0.000000" effort="0.52" velocity="4.8"/>
+    <dynamics damping="0.01" friction="0.0"/>
+    <mimic joint="gripper_joint_1" multiplier="-1" offset="0"/>
+  </joint>
+  <joint name="outer_link_right_joint" type="revolute">
+    <parent link="link5"/>
+    <child link="outer_link_right"/>
+    <origin xyz="0.0285 0.0274 0" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="0.000000" upper="1.117011" effort="0.52" velocity="4.8"/>
+    <dynamics damping="0.01" friction="0.0"/>
+    <mimic joint="gripper_joint_1" multiplier="1" offset="0"/>
+  </joint>
+  <joint name="outer_link_left_joint" type="revolute">
+    <parent link="link5"/>
+    <child link="outer_link_left"/>
+    <origin xyz="0.0285 -0.0274 0" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-1.117011" upper="0.000000" effort="0.52" velocity="4.8"/>
+    <dynamics damping="0.01" friction="0.0"/>
+    <mimic joint="gripper_joint_1" multiplier="-1" offset="0"/>
+  </joint>
+  <joint name="finger_right_joint" type="revolute">
+    <parent link="link6"/>
+    <child link="finger_right"/>
+    <origin xyz="0.02934443 -0.006237351 0" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-1.117011" upper="0.000000" effort="0.52" velocity="4.8"/>
+    <dynamics damping="0.01" friction="0.0"/>
+    <mimic joint="gripper_joint_1" multiplier="-1" offset="0"/>
+  </joint>
+  <joint name="finger_left_joint" type="revolute">
+    <parent link="link7"/>
+    <child link="finger_left"/>
+    <origin xyz="0.02934443 0.006237351 0" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="0.000000" upper="1.117011" effort="0.52" velocity="4.8"/>
+    <dynamics damping="0.01" friction="0.0"/>
+    <mimic joint="gripper_joint_1" multiplier="1" offset="0"/>
+  </joint>
+  <link name="end_effector_link"/>
+  <joint name="end_effector_joint" type="fixed">
+    <parent link="link5"/>
+    <child link="end_effector_link"/>
+    <origin xyz="0.07525 0 0" rpy="0 0 0"/>
+  </joint>
+  <link name="camera_optical_frame"/>
+  <joint name="camera_optical_joint" type="fixed">
+    <parent link="link5"/>
+    <child link="camera_optical_frame"/>
+    <origin xyz="0.02397589 0 0.03829456" rpy="-2.129302 0 -1.570796"/>
+  </joint>
+</robot>
