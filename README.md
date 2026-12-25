@@ -71,7 +71,10 @@ https://github.com/user-attachments/assets/c54109a8-4252-42c7-8179-a46189988942
 2. 혼을 돌리지 않은 채, 크랭크 옆면 아래쪽의 작은 홈이 혼의 표시선 바로 위에 오게 끼웁니다. 위에서 곧장 내리면 카메라 팔에 걸리니, 받침판에서 2~4 mm 띄워 앞에서 밀어 넣은 뒤 내립니다.
 3. 조립이 끝나면 토크를 끄고 손으로 끝까지 닫아 봅니다. ID 16의 위치 값이 **2048 근처**면 맞고, 영점을 따로 고칠 필요가 없습니다. 1000쯤 차이 나면 90도 돌아간 것이니 다시 끼웁니다.
 
-https://github.com/user-attachments/assets/c8f606fd-e287-4199-a0c5-748f6ef093f9
+
+
+https://github.com/user-attachments/assets/6c2ed015-0f07-4258-8129-b0c6223807f6
+
 
 <details>
 <summary><b>단계별 사진 10장 펼치기</b></summary>
