@@ -73,6 +73,12 @@ https://github.com/user-attachments/assets/c54109a8-4252-42c7-8179-a46189988942
 
 
 
+<div align="center">
+<a href="https://youtu.be/YsV8K9ljFuI"><img src="media/assembly_youtube.jpg" alt="L-G01 조립 방법 영상, 유튜브에서 4K로 보기" width="760"></a>
+<br>
+<b>▶ 그림을 누르면 유튜브에서 4K로 볼 수 있습니다</b>
+</div>
+
 https://github.com/user-attachments/assets/6c2ed015-0f07-4258-8129-b0c6223807f6
 
 
